@@ -18,6 +18,15 @@ val firma = Properties().apply {
     if (archivo.exists()) archivo.inputStream().use { load(it) }
 }
 
+// url del backend: pagoflex.apiUrl en local.properties (ej. el puerto publico de vs code), si no 127.0.0.1 con adb reverse
+val local = Properties().apply {
+    val archivo = rootProject.file("local.properties")
+    if (archivo.exists()) archivo.inputStream().use { load(it) }
+}
+val apiUrl = (local.getProperty("pagoflex.apiUrl") ?: "http://127.0.0.1:8080/api/v1/")
+    .trim()
+    .let { if (it.endsWith("/")) it else "$it/" }
+
 android {
     namespace = "com.pagoflex.app"
     compileSdk {
@@ -32,6 +41,8 @@ android {
         versionName = "1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField("String", "API_URL", "\"$apiUrl\"")
     }
 
     // firma del apk/aab release con pagoflex-release.jks (alias pagoflex)
@@ -61,6 +72,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     // en las pruebas unitarias android.util.Log es un stub: que devuelva valores por defecto en vez de fallar
     testOptions {
