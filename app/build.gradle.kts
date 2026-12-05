@@ -5,6 +5,9 @@ plugins {
     // --- base de datos ---
     alias(libs.plugins.androidx.room3)
     alias(libs.plugins.ksp)
+
+    // --- cobertura de pruebas unitarias ---
+    jacoco
 }
 
 import java.util.Properties
@@ -59,6 +62,10 @@ android {
     buildFeatures {
         compose = true
     }
+    // en las pruebas unitarias android.util.Log es un stub: que devuelva valores por defecto en vez de fallar
+    testOptions {
+        unitTests.isReturnDefaultValues = true
+    }
 }
 
 dependencies {
@@ -109,6 +116,8 @@ dependencies {
 
     // --- pruebas unitarias ---
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.org.json)
 
     // --- pruebas instrumentadas ---
     androidTestImplementation(platform(libs.androidx.compose.bom))
@@ -119,4 +128,55 @@ dependencies {
 
 room3 {
     schemaDirectory("$projectDir/schemas")
+}
+
+// ---------- cobertura (jacoco) ----------
+// ./gradlew.bat :app:jacocoTestReport -> app/build/reports/jacoco/jacocoTestReport/html/index.html
+
+jacoco {
+    toolVersion = libs.versions.jacoco.get()
+}
+
+tasks.withType<Test>().configureEach {
+    extensions.configure<JacocoTaskExtension> {
+        isIncludeNoLocationClasses = true
+        excludes = listOf("jdk.internal.*")
+    }
+}
+
+// fuera del informe lo que no se prueba con pruebas unitarias en la jvm:
+// - clases generadas por android, compose y room (R, BuildConfig, ComposableSingletons, *_Impl)
+// - interfaz compose (pantallas, componentes, tema, navegación y MainActivity): van con pruebas instrumentadas
+// - data/local y profiles: la base room antigua, los viewmodels ya no la usan (todo va al backend);
+//   también sus filas de consulta (*Row, CompromisoReporteModel), que solo usan los dao de room
+// - código atado al sistema android (SharedPreferences, permisos, Bitmap, Base64): necesita dispositivo
+// - interfaces de retrofit (*Api): solo anotaciones, retrofit genera el código
+val exclusionesCobertura = listOf(
+    "**/R.class", "**/R$*.class", "**/BuildConfig.*", "**/Manifest*.*",
+    "**/*ComposableSingletons*", "**/*Preview*", "**/*_Impl*", "**/*Dao_Impl*",
+    "**/*Screen*", "**/presentation/screens/**", "**/presentation/components/**", "**/core/ui/**", "**/core/navigation/**",
+    "**/MainActivity*",
+    "**/core/data/local/**", "**/core/profiles/**",
+    "**/ReporteRow*", "**/CompromisoEmpresaRow*", "**/DetalleCompromisoRow*", "**/CompromisoHomeRow*",
+    "**/CompromisoReporteModel*", "**/CompromisoPagoRow*",
+    "**/core/network/auth/storage/**", "**/core/platform/**", "**/core/security/**",
+    "**/ComprobanteImagen*",
+    "**/*Api.class", "**/*Api$*.class",
+)
+
+tasks.register<JacocoReport>("jacocoTestReport") {
+    group = "verification"
+    description = "Informe de cobertura de las pruebas unitarias (debug)"
+    dependsOn("testDebugUnitTest")
+
+    reports {
+        html.required.set(true)
+        xml.required.set(true)
+        csv.required.set(true)
+    }
+
+    val clases = layout.buildDirectory.dir("intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes")
+    classDirectories.setFrom(clases.map { fileTree(it) { exclude(exclusionesCobertura) } })
+    sourceDirectories.setFrom(files("src/main/kotlin"))
+    executionData.setFrom(layout.buildDirectory.file("jacoco/testDebugUnitTest.exec"))
 }

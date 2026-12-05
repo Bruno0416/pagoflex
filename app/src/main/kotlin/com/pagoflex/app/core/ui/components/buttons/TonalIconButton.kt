@@ -1,12 +1,12 @@
 package com.pagoflex.app.core.ui.components.buttons
 
+import com.pagoflex.app.core.ui.styles.EstilosBoton
 import android.content.res.Configuration
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -32,28 +32,6 @@ fun TonalIconButton(
     @DrawableRes iconRes: Int,
     description: String? = null
 ) {
-    val colores = when (variant) {
-        ComponentVariant.Primary -> IconButtonDefaults.filledTonalIconButtonColors(
-            containerColor = Theme.colores.primaryContainer,
-            contentColor = Theme.colores.onPrimaryContainer,
-            disabledContainerColor = Theme.colores.primaryContainer.copy(alpha = 0.20f),
-            disabledContentColor = Theme.colores.onPrimaryContainer.copy(alpha = 0.50f)
-        )
-
-        ComponentVariant.Secondary -> IconButtonDefaults.filledTonalIconButtonColors(
-            containerColor = Theme.colores.secondaryContainer,
-            contentColor = Theme.colores.onSecondaryContainer,
-            disabledContainerColor = Theme.colores.secondaryContainer.copy(alpha = 0.20f),
-            disabledContentColor = Theme.colores.onSecondaryContainer.copy(alpha = 0.50f)
-        )
-
-        ComponentVariant.Destructive -> IconButtonDefaults.filledTonalIconButtonColors(
-            containerColor = Theme.colores.errorContainer,
-            contentColor = Theme.colores.onErrorContainer,
-            disabledContainerColor = Theme.colores.errorContainer.copy(alpha = 0.20f),
-            disabledContentColor = Theme.colores.onErrorContainer.copy(alpha = 0.50f)
-        )
-    }
 
     MaterialIconButton(
         onClick = onClick,
@@ -66,7 +44,7 @@ fun TonalIconButton(
             modifier
         },
         shape = IconButtonShape,
-        colors = colores,
+        colors = EstilosBoton.coloresIconoTonal(variant),
     ) {
         Icon(
             painter = painterResource(iconRes),

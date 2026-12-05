@@ -5,8 +5,12 @@ import com.pagoflex.app.features.perfil.data.remote.dto.request.ActualizarPerfil
 import com.pagoflex.app.features.perfil.data.remote.dto.request.CambiarContrasenaRequest
 import com.pagoflex.app.features.perfil.data.remote.dto.response.ActualizarPerfilResponse
 import com.pagoflex.app.features.perfil.data.remote.dto.response.PerfilResponse
+import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.MultipartBody
 import okhttp3.ResponseBody
+import okhttp3.ResponseBody.Companion.toResponseBody
+import retrofit2.HttpException
+import retrofit2.Response
 import java.io.IOException
 
 class FakePerfilApi : PerfilApi {
@@ -20,15 +24,47 @@ class FakePerfilApi : PerfilApi {
 
     var sinConexion = false
 
+    // error http al guardar (código y "detail" del ProblemDetail); 0 = sin error
+    var codigoError = 0
+    var detalleError = ""
+
+    // lo que recibió, para revisarlo en la prueba
+    var ultimaActualizacion: ActualizarPerfilRequest? = null
+    var ultimoCambioContrasena: CambiarContrasenaRequest? = null
+    var avatarEliminado = false
+
     override suspend fun obtenerPerfil(): PerfilResponse {
         if (sinConexion) throw IOException("Servidor apagado")
         return perfil
     }
 
-    // No se utilizan en las pruebas de edicion y validacion.
-    override suspend fun actualizar(request: ActualizarPerfilRequest): ActualizarPerfilResponse = TODO()
-    override suspend fun cambiarContrasena(request: CambiarContrasenaRequest): Unit = TODO()
+    // devuelve el perfil con los datos nuevos; sin sesión nueva (no cambia el token)
+    override suspend fun actualizar(request: ActualizarPerfilRequest): ActualizarPerfilResponse {
+        revisarErrores()
+        ultimaActualizacion = request
+        val nuevo = perfil.copy(nombres = request.nombres, apellidos = request.apellidos, correo = request.correo)
+        return ActualizarPerfilResponse(perfil = nuevo, sesion = null)
+    }
+
+    override suspend fun cambiarContrasena(request: CambiarContrasenaRequest) {
+        revisarErrores()
+        ultimoCambioContrasena = request
+    }
+
+    override suspend fun eliminarAvatar() {
+        revisarErrores()
+        avatarEliminado = true
+    }
+
+    // No se utilizan: el perfil de prueba no tiene foto y guardarla necesita un Bitmap de android.
     override suspend fun descargarAvatar(): ResponseBody = TODO()
     override suspend fun guardarAvatar(imagen: MultipartBody.Part): PerfilResponse = TODO()
-    override suspend fun eliminarAvatar(): Unit = TODO()
+
+    private fun revisarErrores() {
+        if (sinConexion) throw IOException("Servidor apagado")
+        if (codigoError != 0) {
+            val cuerpo = """{"detail":"$detalleError"}""".toResponseBody("application/json".toMediaType())
+            throw HttpException(Response.error<Any>(codigoError, cuerpo))
+        }
+    }
 }

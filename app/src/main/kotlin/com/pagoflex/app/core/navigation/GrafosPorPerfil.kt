@@ -21,6 +21,7 @@ import com.pagoflex.app.features.perfil.presentation.screens.CambiarContrasenaSc
 import com.pagoflex.app.features.perfil.presentation.screens.PerfilScreen
 import com.pagoflex.app.features.reconocimientos.presentation.screens.ReconocimientosScreen
 import com.pagoflex.app.features.reportes.presentation.screens.BandejaReportesScreen
+import com.pagoflex.app.features.reportes.presentation.screens.ContactoSoporteScreen
 import com.pagoflex.app.features.reportes.presentation.screens.DetalleReporteScreen
 import com.pagoflex.app.features.reportes.presentation.screens.MisReportesScreen
 import com.pagoflex.app.features.mensajeria.presentation.screens.BandejaMensajesScreen
@@ -165,7 +166,13 @@ fun NavGraphBuilder.grafoUsuario(
         MisReportesScreen(
             db = db,
             usuarioId = 0,
-            onReportar = { folio -> navController.navigate(Ruta.ReportarProblema.crear(folio)) }
+            onReportar = { folio -> navController.navigate(Ruta.ReportarProblema.crear(folio)) },
+            onContactar = { navController.navigate(Ruta.ContactoSoporte.ruta) }
+        )
+    }
+    composable(Ruta.ContactoSoporte.ruta) {
+        ContactoSoporteScreen(
+            onVolver = { navController.volverDesde(Ruta.ContactoSoporte.ruta) }
         )
     }
 }

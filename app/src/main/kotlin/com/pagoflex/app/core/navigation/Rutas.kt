@@ -10,6 +10,7 @@ sealed class Ruta(val ruta: String) {
     data object ListaCompromisos : Ruta("compromisos")
     data object Historial : Ruta("historial")
     data object Ayuda : Ruta("ayuda")
+    data object ContactoSoporte : Ruta("ayuda/contacto")
     data object Avisos : Ruta("avisos")
     data object Cumplimiento : Ruta("cumplimiento")
     data object Reconocimientos : Ruta("reconocimientos")

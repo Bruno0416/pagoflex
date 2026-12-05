@@ -8,8 +8,10 @@ import com.pagoflex.app.features.historial.data.remote.dto.response.PagoHistoria
 import retrofit2.create
 
 /** Consulta movimientos y comprobantes sin transformar ni duplicar los contratos del backend. */
-class HistorialRepository {
-    private val api = RetrofitClient.retrofit.create<HistorialApi>()
+// la api llega por el constructor para poder probar con una falsa; en la app se usa la de RetrofitClient
+class HistorialRepository(
+    private val api: HistorialApi = RetrofitClient.retrofit.create<HistorialApi>()
+) {
 
     suspend fun obtenerHistorial(): List<PagoHistorialResponse> = api.pagos()
 

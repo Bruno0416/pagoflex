@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- contactar a soporte desde ayuda -->
+    <string name="con_abrir">Contactar a soporte</string>
+    <string name="con_titulo">Contactar a soporte</string>
+    <string name="con_intro">Cuéntanos tu duda y te responderemos lo antes posible.</string>
+
+    <!-- campos -->
+    <string name="con_campo_asunto">Asunto</string>
+    <string name="con_campo_mensaje">Mensaje</string>
+    <string name="con_campo_telefono">Teléfono (opcional)</string>
+    <string name="con_acepto_contacto">Acepto que soporte me contacte</string>
+    <string name="con_contador">%1$d/%2$d</string>
+    <string name="con_enviar">Enviar mensaje</string>
+
+    <!-- confirmación -->
+    <string name="con_enviado_titulo">Mensaje enviado</string>
+    <string name="con_enviado_texto">Gracias, soporte te contactará pronto.</string>
+
+    <!-- errores -->
+    <string name="con_error_asunto_obligatorio">Ingresa el asunto</string>
+    <string name="con_error_asunto_corto">El asunto debe tener al menos 5 caracteres</string>
+    <string name="con_error_mensaje_obligatorio">Escribe tu mensaje</string>
+    <string name="con_error_mensaje_largo">El mensaje no puede pasar de 300 caracteres</string>
+    <string name="con_error_acepta">Debes aceptar que te contacten</string>
+</resources>
