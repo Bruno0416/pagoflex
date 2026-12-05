@@ -1,6 +1,7 @@
 package com.pagoflex.app.core.network
 
 import android.content.Context
+import com.pagoflex.app.BuildConfig
 import com.pagoflex.app.core.network.auth.RefreshApi
 import com.pagoflex.app.core.network.auth.SessionManager
 import com.pagoflex.app.core.network.auth.SessionStore
@@ -14,7 +15,7 @@ import java.util.concurrent.TimeUnit
 
 object RetrofitClient {
 
-    private const val BASE_URL = "http://127.0.0.1:8080/api/v1/"
+    private val BASE_URL = BuildConfig.API_URL
 
     @Volatile
     private var instancia: Retrofit? = null

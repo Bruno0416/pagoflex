@@ -3,6 +3,7 @@ package com.pagoflex.app.features.auth.data
 import org.json.JSONObject
 import retrofit2.HttpException
 import com.pagoflex.app.core.network.RetrofitClient
+import com.pagoflex.app.core.network.auth.SessionManager
 import com.pagoflex.app.core.network.auth.model.SesionUsuario
 import com.pagoflex.app.core.network.auth.model.TokensSesion
 import com.pagoflex.app.features.auth.data.remote.AuthApi
@@ -10,14 +11,16 @@ import com.pagoflex.app.features.auth.data.remote.dto.request.*
 import com.pagoflex.app.features.auth.data.remote.dto.response.*
 import retrofit2.create
 
-class AuthRepository {
-
-    private val api = RetrofitClient.retrofit.create<AuthApi>()
+// la api y la sesión llegan por el constructor para poder probar con falsas; en la app se usan las de RetrofitClient
+class AuthRepository(
+    private val api: AuthApi = RetrofitClient.retrofit.create<AuthApi>(),
+    private val sesion: SessionManager = RetrofitClient.sessionManager,
+) {
 
     suspend fun iniciarSesion(request: LoginRequest): AuthResponse {
         val response = api.login(request)
 
-        RetrofitClient.sessionManager.iniciarSesion(
+        sesion.iniciarSesion(
             usuario = SesionUsuario(perfil = response.rol),
             tokens = TokensSesion(
                 accessToken = response.tokenAcceso,

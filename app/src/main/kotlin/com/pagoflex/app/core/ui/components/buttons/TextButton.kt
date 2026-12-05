@@ -1,24 +1,22 @@
 package com.pagoflex.app.core.ui.components.buttons
 
+import androidx.compose.material3.ButtonColors
+import com.pagoflex.app.core.ui.styles.EstilosBoton
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pagoflex.app.core.ui.components.model.ComponentSize
 import com.pagoflex.app.core.ui.components.model.ComponentVariant
 import com.pagoflex.app.core.ui.components.model.buttonSize
-import com.pagoflex.app.core.ui.theme.ButtonShape
 import com.pagoflex.app.core.ui.theme.PagoFlexTheme
-import com.pagoflex.app.core.ui.theme.Theme
 import androidx.compose.material3.TextButton as MaterialTextButton
 
 
@@ -29,38 +27,17 @@ fun TextButton(
     enabled: Boolean = true,
     variant: ComponentVariant = ComponentVariant.Primary,
     size: ComponentSize = ComponentSize.Default,
+    // colores propios para un botón puntual; si no se pasan, se usan los de EstilosBoton
+    colors: ButtonColors = EstilosBoton.coloresTexto(variant),
     content: @Composable RowScope.() -> Unit,
 ) {
-    val colores = when (variant) {
-        ComponentVariant.Primary -> ButtonDefaults.textButtonColors(
-            contentColor = Theme.colores.primary,
-            disabledContentColor = Theme.colores.primary.copy(alpha = 0.50f)
-        )
-
-        ComponentVariant.Secondary -> ButtonDefaults.textButtonColors(
-            contentColor = Theme.colores.secondary,
-            disabledContentColor = Theme.colores.secondary.copy(alpha = 0.50f)
-        )
-
-        ComponentVariant.Destructive -> ButtonDefaults.textButtonColors(
-            contentColor = Theme.colores.error,
-            disabledContentColor = Theme.colores.error.copy(alpha = 0.50f)
-        )
-    }
-
-
     MaterialTextButton(
         onClick = onClick,
         enabled = enabled,
         modifier = modifier.buttonSize(size),
-        shape = ButtonShape,
-        colors = colores.copy(
-            containerColor = Color.Transparent
-        ),
-        contentPadding = when (size) {
-            ComponentSize.Default -> Theme.dimens.paddingButton
-            ComponentSize.Small -> Theme.dimens.paddingButtonSmall
-        },
+        shape = EstilosBoton.forma,
+        colors = colors,
+        contentPadding = EstilosBoton.relleno(size),
     ) {
         content()
     }

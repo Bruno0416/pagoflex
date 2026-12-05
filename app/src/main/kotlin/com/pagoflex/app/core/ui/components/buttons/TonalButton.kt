@@ -1,9 +1,10 @@
 package com.pagoflex.app.core.ui.components.buttons
 
+import androidx.compose.material3.ButtonColors
+import com.pagoflex.app.core.ui.styles.EstilosBoton
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -13,9 +14,7 @@ import androidx.compose.ui.unit.dp
 import com.pagoflex.app.core.ui.components.model.ComponentSize
 import com.pagoflex.app.core.ui.components.model.ComponentVariant
 import com.pagoflex.app.core.ui.components.model.buttonSize
-import com.pagoflex.app.core.ui.theme.ButtonShape
 import com.pagoflex.app.core.ui.theme.PagoFlexTheme
-import com.pagoflex.app.core.ui.theme.Theme
 import androidx.compose.material3.FilledTonalButton as MaterialFilledTonalButton
 
 
@@ -26,42 +25,17 @@ fun TonalButton(
     enabled: Boolean = true,
     variant: ComponentVariant = ComponentVariant.Primary,
     size: ComponentSize = ComponentSize.Default,
+    // colores propios para un botón puntual; si no se pasan, se usan los de EstilosBoton
+    colors: ButtonColors = EstilosBoton.coloresTonal(variant),
     content: @Composable RowScope.() -> Unit,
 ) {
-    val colores = when (variant) {
-        ComponentVariant.Primary -> ButtonDefaults.filledTonalButtonColors(
-            containerColor = Theme.colores.primaryContainer,
-            contentColor = Theme.colores.onPrimaryContainer,
-            disabledContainerColor = Theme.colores.primaryContainer.copy(alpha = 0.20f),
-            disabledContentColor = Theme.colores.onPrimaryContainer.copy(alpha = 0.50f)
-        )
-
-        ComponentVariant.Secondary -> ButtonDefaults.filledTonalButtonColors(
-            containerColor = Theme.colores.secondaryContainer,
-            contentColor = Theme.colores.onSecondaryContainer,
-            disabledContainerColor = Theme.colores.secondaryContainer.copy(alpha = 0.20f),
-            disabledContentColor = Theme.colores.onSecondaryContainer.copy(alpha = 0.50f)
-        )
-
-        ComponentVariant.Destructive -> ButtonDefaults.filledTonalButtonColors(
-            containerColor = Theme.colores.errorContainer,
-            contentColor = Theme.colores.onErrorContainer,
-            disabledContainerColor = Theme.colores.errorContainer.copy(alpha = 0.20f),
-            disabledContentColor = Theme.colores.onErrorContainer.copy(alpha = 0.50f)
-        )
-    }
-
-
     MaterialFilledTonalButton(
         onClick = onClick,
         enabled = enabled,
         modifier = modifier.buttonSize(size),
-        shape = ButtonShape,
-        colors = colores,
-        contentPadding = when (size) {
-            ComponentSize.Default -> Theme.dimens.paddingButton
-            ComponentSize.Small -> Theme.dimens.paddingButtonSmall
-        },
+        shape = EstilosBoton.forma,
+        colors = colors,
+        contentPadding = EstilosBoton.relleno(size),
     ) {
         content()
     }

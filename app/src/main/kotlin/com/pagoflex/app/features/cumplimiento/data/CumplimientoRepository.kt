@@ -5,8 +5,10 @@ import com.pagoflex.app.features.cumplimiento.data.remote.CumplimientoApi
 import com.pagoflex.app.features.cumplimiento.data.remote.dto.response.CumplimientoResponse
 import retrofit2.create
 
-class CumplimientoRepository {
-    private val api = RetrofitClient.retrofit.create<CumplimientoApi>()
+// la api llega por el constructor para poder probar con una falsa; en la app se usa la de RetrofitClient
+class CumplimientoRepository(
+    private val api: CumplimientoApi = RetrofitClient.retrofit.create<CumplimientoApi>()
+) {
 
     suspend fun obtenerCumplimiento(): CumplimientoResponse = api.obtener()
 }

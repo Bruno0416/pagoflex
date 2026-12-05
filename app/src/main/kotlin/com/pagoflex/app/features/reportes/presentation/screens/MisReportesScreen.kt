@@ -28,6 +28,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.pagoflex.app.R
 import com.pagoflex.app.core.data.local.LocalDatabase
 import com.pagoflex.app.core.rules.EstadoReporte
+import com.pagoflex.app.core.ui.components.buttons.OutlinedButton
 import com.pagoflex.app.core.ui.components.buttons.TextButton
 import com.pagoflex.app.core.ui.components.chips.StatusChip
 import com.pagoflex.app.core.ui.components.containers.Card
@@ -49,6 +50,7 @@ fun MisReportesScreen(
     db: LocalDatabase,
     usuarioId: Int,
     onReportar: (String) -> Unit,
+    onContactar: () -> Unit,
 ) {
     // ---------- dependencias ----------
     val repositorio = remember(db) { ReportesRepository(ReportesRemoto.crear(), CuentaRemota.crear()) }
@@ -87,6 +89,12 @@ fun MisReportesScreen(
                 style = Theme.type.bodyMedium,
                 color = Theme.colores.onSurfaceVariant
             )
+            OutlinedButton(
+                onClick = onContactar,
+                modifier = Modifier.fillMaxWidth().padding(top = Theme.dimens.spacingS)
+            ) {
+                Text(stringResource(R.string.con_abrir))
+            }
         }
 
         // ---------- mis reportes ----------

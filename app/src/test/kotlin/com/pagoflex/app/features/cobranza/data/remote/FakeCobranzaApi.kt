@@ -20,12 +20,17 @@ class FakeCobranzaApi : CobranzaApi {
     // interruptores para simular respuestas del backend
     var sinConexion = false
     var codigoAlRegistrar = 201
+    var codigoAlAnular = 200
+    var sinEmpresa = false
     var detalleError = ""
 
     // lo último que recibió, para revisarlo en la prueba
     var ultimoRegistro: RegistrarCompromisoBody? = null
+    var ultimaAnulacion: AnularCompromisoBody? = null
 
-    override suspend fun empresa(): Response<EmpresaDto> = responder(EmpresaDto("EC-01", "Altos del Maipo"))
+    // ejecutivo sin empresa asignada: el backend responde 403
+    override suspend fun empresa(): Response<EmpresaDto> =
+        if (sinEmpresa) error(403) else responder(EmpresaDto("EC-01", "Altos del Maipo"))
 
     override suspend fun compromisos(): Response<List<CompromisoDto>> = responder(compromisos)
 
@@ -48,7 +53,15 @@ class FakeCobranzaApi : CobranzaApi {
         )
     }
 
-    override suspend fun anular(folio: String, body: AnularCompromisoBody): Response<CompromisoDto> = TODO()
+    // deja el compromiso anulado en memoria para que al recargar se vea el cambio
+    override suspend fun anular(folio: String, body: AnularCompromisoBody): Response<CompromisoDto> {
+        if (sinConexion) throw IOException("Servidor apagado")
+        ultimaAnulacion = body
+        if (codigoAlAnular != 200) return error(codigoAlAnular)
+        val anulado = compromisos.firstOrNull { it.folio == folio }?.copy(estado = "ANULADO") ?: return error(404)
+        compromisos = compromisos.map { if (it.folio == folio) anulado else it }
+        return Response.success(anulado)
+    }
 
     override suspend fun misCompromisos(): Response<List<MiCompromisoDto>> = responder(
         compromisos.map {

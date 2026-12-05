@@ -5,7 +5,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
-import androidx.compose.material3.TextButton
+import com.pagoflex.app.core.ui.components.buttons.TextButton
 import androidx.compose.runtime.rememberCoroutineScope
 import com.pagoflex.app.features.reportes.data.remote.ComprobanteImagen
 import kotlinx.coroutines.Dispatchers

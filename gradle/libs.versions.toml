@@ -31,6 +31,12 @@ ksp = "2.3.12"
 
 # --- tests ---
 junit = "4.13.2"
+# misma versión de corrutinas que trae lifecycle
+coroutinesTest = "1.10.2"
+# org.json real para las pruebas (en la jvm el de android es un stub vacío)
+orgJson = "20250517"
+# cobertura de las pruebas unitarias
+jacoco = "0.8.13"
 junitVersion = "1.3.0"
 espressoCore = "3.7.0"
 annotation = "1.11.0"
@@ -80,6 +86,8 @@ coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version
 # --- pruebas unitarias ---
 desugar_jdk_libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugar_jdk_libs" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
+org-json = { module = "org.json:json", version.ref = "orgJson" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutinesTest" }
 
 # --- pruebas instrumentadas ---
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }

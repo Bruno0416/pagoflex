@@ -10,8 +10,10 @@ import retrofit2.create
 import java.time.YearMonth
 
 /** Consultas autenticadas para Inicio; los importes y estados provienen del servidor. */
-class HomeRepository {
-    private val api = RetrofitClient.retrofit.create<HomeApi>()
+// la api llega por el constructor para poder probar con una falsa; en la app se usa la de RetrofitClient
+class HomeRepository(
+    private val api: HomeApi = RetrofitClient.retrofit.create<HomeApi>()
+) {
 
     suspend fun obtenerCabecera(): PerfilHomeResponse = api.perfil()
 

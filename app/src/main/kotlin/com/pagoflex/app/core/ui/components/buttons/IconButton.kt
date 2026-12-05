@@ -1,16 +1,15 @@
 package com.pagoflex.app.core.ui.components.buttons
 
+import com.pagoflex.app.core.ui.styles.EstilosBoton
 import android.content.res.Configuration
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -33,18 +32,6 @@ fun IconButton(
     @DrawableRes iconRes: Int,
     description: String? = null
 ) {
-    val contentColor = when (variant) {
-        ComponentVariant.Primary -> Theme.colores.primary
-        ComponentVariant.Secondary -> Theme.colores.secondary
-        ComponentVariant.Destructive -> Theme.colores.error
-    }
-
-    val colores = IconButtonDefaults.iconButtonColors(
-        containerColor = Color.Transparent,
-        contentColor = contentColor,
-        disabledContainerColor = Color.Transparent,
-        disabledContentColor = contentColor.copy(alpha = 0.38f)
-    )
 
     MaterialIconButton(
         onClick = onClick,
@@ -57,7 +44,7 @@ fun IconButton(
             modifier
         },
         shape = IconButtonShape,
-        colors = colores,
+        colors = EstilosBoton.coloresIcono(variant),
     ) {
         Icon(
             painter = painterResource(iconRes),
