@@ -75,7 +75,7 @@
     <string name="cob_telefono">Teléfono</string>
     <string name="cob_concepto">Concepto</string>
     <string name="cob_monto">Monto en pesos</string>
-    <string name="cob_vencimiento">Vencimiento (DD-MM-AAAA)</string>
+    <string name="cob_vencimiento">Vencimiento</string>
     <string name="cob_cuota">Cuota</string>
     <string name="cob_total_cuotas">Total cuotas</string>
     <string name="cob_cuota_opcional">La cuota es opcional (por ejemplo, un aporte mensual no tiene cuotas).</string>
@@ -87,7 +87,7 @@
     <string name="cob_ph_rut">12.476.318-5</string>
     <string name="cob_ph_concepto">Cuota pie departamento</string>
     <string name="cob_ph_monto">310000</string>
-    <string name="cob_ph_vencimiento">30-11-2026</string>
+    <string name="cob_ph_vencimiento">Toca para elegir la fecha</string>
     <string name="cob_elegir_fecha">Elegir fecha</string>
     <string name="cob_fecha_aceptar">Aceptar</string>
     <string name="cob_fecha_cancelar">Cancelar</string>
