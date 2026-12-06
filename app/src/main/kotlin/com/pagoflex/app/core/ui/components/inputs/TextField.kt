@@ -59,6 +59,7 @@ fun TextField(
     label: String? = null,
     placeholder: String? = null,
     enabled: Boolean = true,
+    readOnly: Boolean = false,
     error: String? = null,
     singleLine: Boolean = true,
     isPassword: Boolean = false,
@@ -141,6 +142,7 @@ fun TextField(
                 .background(color = containerBg, shape = TextFieldShape)
                 .border(width = borderWidth, color = borderColor, shape = TextFieldShape),
             enabled = enabled,
+            readOnly = readOnly,
             singleLine = singleLine,
             interactionSource = interactionSource,
             textStyle = Theme.type.bodyLarge.copy(

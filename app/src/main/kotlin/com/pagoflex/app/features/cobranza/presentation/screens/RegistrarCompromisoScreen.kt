@@ -1,6 +1,8 @@
 package com.pagoflex.app.features.cobranza.presentation.screens
 
 import com.pagoflex.app.core.data.remote.CuentaRemota
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -22,6 +24,7 @@ import androidx.compose.material3.Text
 import com.pagoflex.app.core.ui.components.buttons.TextButton
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -29,6 +32,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -123,6 +127,10 @@ private fun FormularioRegistro(
     val e = uiState.errores
     val numerico = KeyboardOptions(keyboardType = KeyboardType.Number)
     var calendarioAbierto by rememberSaveable { mutableStateOf(false) }
+    val focusManager = LocalFocusManager.current
+    val toqueFecha = remember { MutableInteractionSource() }
+    val fechaTocada by toqueFecha.collectIsPressedAsState()
+    LaunchedEffect(fechaTocada) { if (fechaTocada) calendarioAbierto = true }
 
     @Composable
     fun error(campo: CampoCompromiso): String? = e[campo]?.let { stringResource(it) }
@@ -201,11 +209,13 @@ private fun FormularioRegistro(
             keyboardOptions = numerico,
             error = error(CampoCompromiso.MONTO)
         )
+        // la fecha solo se elige con el calendario, al tocar el campo o el icono
         TextField(
-            f.vencimiento, { onCampo(CampoCompromiso.VENCIMIENTO, it) },
-            onUnfocus = { onSalirCampo(CampoCompromiso.VENCIMIENTO) },
+            f.vencimiento, {},
             label = stringResource(R.string.cob_vencimiento),
             placeholder = stringResource(R.string.cob_ph_vencimiento),
+            readOnly = true,
+            interactionSource = toqueFecha,
             error = error(CampoCompromiso.VENCIMIENTO),
             trailingIcon = {
                 IconButton(onClick = { calendarioAbierto = true }) {
@@ -222,8 +232,12 @@ private fun FormularioRegistro(
                     onCampo(CampoCompromiso.VENCIMIENTO, fecha.aTexto())
                     onSalirCampo(CampoCompromiso.VENCIMIENTO)
                     calendarioAbierto = false
+                    focusManager.clearFocus()
                 },
-                onCerrar = { calendarioAbierto = false }
+                onCerrar = {
+                    calendarioAbierto = false
+                    focusManager.clearFocus()
+                }
             )
         }
 
